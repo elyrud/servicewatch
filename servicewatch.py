@@ -1,7 +1,7 @@
 from http.client import HTTPConnection, HTTPException
 import socket
+import argparse
 from time import perf_counter
-
 
 def check_tcp(host, port, timeout=3):
     """Try to connect to a TCP port and report the result."""
@@ -35,6 +35,16 @@ def check_http(host, port, path="/", timeout=3):
     finally:
         connection.close()
 
+def main():
+    parser = argparse.ArgumentParser(description="Check a TCP port and an HTTP page.")
+    parser.add_argument("--host", default="127.0.0.1", help="Host to check")
+    parser.add_argument("--port", type=int, default=8000, help="Port to check")
+    parser.add_argument("--path", default="/", help="HTTP path to request")
+    args = parser.parse_args()
+
+    print(check_tcp(args.host, args.port))
+    print(check_http(args.host, args.port, path=args.path))
+
+
 if __name__ == "__main__":
-    print(check_tcp("127.0.0.1", 8000))
-    print(check_http("127.0.0.1", 8000, "/does-not-exist"))
+    main()
