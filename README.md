@@ -1,5 +1,15 @@
 # ServiceWatch
 
+
+
+## Testing ServiceWatch
+
+I tested ServiceWatch against a local Python web server running at `127.0.0.1:8000`.
+
+## HTTP 200 Test
+
+With the local web server running, I requested `/`. The TCP check reported `UP`, and the HTTP check reported `UP - HTTP 200 OK`.
+
 ## HTTP 404 Test
 With the local web server running, I requested `/does-not-exsist`. The TCP check reported `UP`, while the HTTP check reported `UNHEALTHY - HTTP 404 File not found`. 
 
@@ -7,7 +17,10 @@ This test shows that a server can accept connections even when the page being mo
 
 ServiceWatch connected to the local server on port 8000. The server returned HTTP 404 because the requested page was missing. 
 
-
-## HTTP 404 Test
-
 ![ServiceWatch terminal output showing TCP UP and HTTP 404 File not found](screenshots/http-404-test.png)
+
+## Server Down Test
+
+I stopped the local web server and ran ServiceWatch again. Both checks reported `DOWN` because ServiceWatch could no longer connect to the server. 
+
+![ServiceWatch terminal output showing TCP Down and HTTP request failed](screenshots/down-test.png)
