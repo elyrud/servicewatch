@@ -6,6 +6,8 @@
 
 I tested ServiceWatch against a local Python web server running at `127.0.0.1:8000`.
 
+`python -m http.server 8000 --bind 127.0.0.1`
+
 ## HTTP 200 Test
 
 With the local web server running, I requested `/`. The TCP check reported `UP`, and the HTTP check reported `UP - HTTP 200 OK`.
@@ -24,3 +26,13 @@ ServiceWatch connected to the local server on port 8000. The server returned HTT
 I stopped the local web server and ran ServiceWatch again. Both checks reported `DOWN` because ServiceWatch could no longer connect to the server. 
 
 ![ServiceWatch terminal output showing TCP Down and HTTP request failed](screenshots/down-test.png)
+
+## Continuous Monitoring Test
+
+I ran `python servicewatch.py --interval 5` and left it running while I started the local web server in another terminal.
+
+`-- interval 5` option tells ServiceWatch to run both checks straight away, then wait 5 seconds after each round before checking again. 
+
+Both checks reported `UP` once the server was running. 
+
+Then, I stopped the web server and both checks reported `DOWN` on the next round. 
