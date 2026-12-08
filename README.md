@@ -1,6 +1,70 @@
 # ServiceWatch
 
+## Description 
 
+ServiceWatch is a python command-line tool that checks whether a TCP port accepts connections and whether a web page returns `HTTP 200 OK`.
+
+I built it to see the difference between a server being reachable and a specific page being available.
+
+It can run both checks once or keep checking at a set interval. In continous mode, it prints an alert when the HTTP status changes, such as when the server goes down or comes back up.
+
+## Why this matters
+
+A server can accept connections even when the page that people need is missing. I saw this in my 404 test. The TCP check reported `UP`, but the HTTP check showed that the page was missing.
+
+For example, an online shop's website might let customers browse products while the checkout page returns a `404`. Customers would not be able to place an order.
+
+Running both checks helps to tell whether the server is reachable and whether the page that is being monitored is available.
+
+The alerts also show when the HTTP status changes while ServiceWatch is running.
+
+## What I have learned
+
+I learned how to use Python sockets to check a TCP connection and how to send a HTTP request to check a page. Also, I learnt how to use `argparse` to change the host, port, path and interval from the terminal. 
+
+`argeparse` unables the ability to use the same script with different settings. For example, if a report comes in that a page is unavailable, `--host`, `--port` and `--path` can be used to check the page without editing the script. `--interval 5` can be used to keep checking while the issue is being fixed and see an alert when the page starts returning `200 OK` again. 
+
+For the alerts, I learned how to store the previous HTTP status and compare it with the latest result. I tested this by stopping and restarting my local web server and watching the ServiceWatch report both change. 
+
+## How to run
+
+You will need Python 3. Open a terminal in the Service Watch project folder.
+
+To try it locally, start a test web server in one terminal and leave it running:
+
+```powershell
+
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+In a second terminal, run ServiceWatch:
+
+```powershell
+python servicewatch.py
+```
+
+By default, this checks port `8000` and requests `/` on `127.0.0.1`.
+
+To choose the host, port and page yourself use:
+
+`--host`
+`--port`
+or
+`--path`
+
+For example:
+
+```powershell
+python servicewatch.py --host 127.0.0.1 --port 8000 --path /does-not-exsist
+```
+
+To keep monitoring, use `--interval`:
+
+```powershell
+python servicewatch.py --interval 5
+```
+
+This runs both checks straight away, then waits five seconds after each round before checking again. Press `Ctrl+C` in the ServiceWatch terminal to stop monitoring. 
 
 ## Testing ServiceWatch
 
