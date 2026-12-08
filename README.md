@@ -36,3 +36,13 @@ I ran `python servicewatch.py --interval 5` and left it running while I started 
 Both checks reported `UP` once the server was running. 
 
 Then, I stopped the web server and both checks reported `DOWN` on the next round. 
+
+## HTTP Status Alert Test
+
+I ran `python servicewatch.py --interval 5` with the local web server running.
+
+When I stopped the server, ServiceWatch showed an alert that the HTTP status changed from `UP` to `DOWN`. 
+
+When I started the server again, it showed another alert that the status changed from `DOWN` to `UP`. 
+
+![ServiceWatch terminal output showing HTTP status change alerts](screenshots/http-status-change-alert.png)

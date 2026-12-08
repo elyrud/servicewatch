@@ -46,10 +46,21 @@ def main():
     if args.interval is not None and args.interval < 1:
         parser.error("--interval must be at least 1 second")
 
+    previous_http_status = None
+
     try:
         while True:
             print(check_tcp(args.host, args.port))
-            print(check_http(args.host, args.port, path=args.path))
+            
+            http_result = check_http(args.host, args.port, path=args.path)
+            print(http_result)
+
+            http_status = http_result.split(" - ", 1)[0]
+
+            if previous_http_status is not None and http_status != previous_http_status:
+                print(f"ALERT - HTTP status changed from {previous_http_status} to {http_status}")
+
+            previous_http_status = http_status
 
             if args.interval is None:
                 break
